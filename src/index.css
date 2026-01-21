@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 38 50% 30%;
+    --input: 0 0% 20%;
+    --ring: 38 92% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 38 92% 50%;
+    --gold-light: 38 85% 60%;
+    --gold-dark: 38 100% 35%;
+    --card-bg: 0 0% 12%;
+    --card-border: 38 40% 25%;
+    --nav-bg: 0 0% 8%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins antialiased;
+  }
+}
+
+@layer components {
+  .card-gold-border {
+    @apply border-2 border-[hsl(var(--card-border))] rounded-xl transition-all duration-300;
+  }
+
+  .card-gold-border:hover {
+    @apply border-[hsl(var(--gold))] shadow-[0_0_20px_rgba(245,166,35,0.15)];
+  }
+
+  .btn-gold {
+    @apply bg-[hsl(var(--gold))] text-[hsl(var(--primary-foreground))] font-semibold px-6 py-2 rounded-full transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    @apply bg-[hsl(var(--gold-light))] shadow-[0_0_15px_rgba(245,166,35,0.4)];
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-[hsl(var(--gold))] text-[hsl(var(--gold))] bg-transparent font-semibold px-6 py-2 rounded-full transition-all duration-300;
+  }
+
+  .btn-outline-gold:hover {
+    @apply bg-[hsl(var(--gold))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .text-gold {
+    @apply text-[hsl(var(--gold))];
+  }
+
+  .info-badge {
+    @apply bg-[hsl(var(--muted))] rounded-xl p-4 flex flex-col items-center justify-center gap-2;
+  }
+}
